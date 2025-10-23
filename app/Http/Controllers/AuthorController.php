@@ -1,20 +1,20 @@
 <?php
-
 namespace App\Http\Controllers;
 
+use App\Models\Author;
 use Illuminate\Http\Request;
-use App\Models\Author; // <-- Tambahkan ini untuk mengimpor model Author
 
 class AuthorController extends Controller
 {
-    // Fungsi untuk menampilkan semua author
     public function index()
     {
-        $data = [
-            'title' => 'Daftar Penulis',
-            'authors' => Author::getAll() // Memanggil fungsi getAll dari model
-        ];
+        $authors = Author::all();
 
-        return view('authors.index', $data); // Mengirim data ke view
+        // Mengirim data authors DAN title ke view
+        return view('authors.index', [
+            'title' => 'Daftar Penulis', // <-- TAMBAHKAN BARIS INI
+            'authors' => $authors
+        ]);
     }
 }
+

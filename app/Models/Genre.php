@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -9,15 +8,15 @@ class Genre extends Model
 {
     use HasFactory;
 
-    // Fungsi untuk mengambil semua data genre (sebagai array)
-    public static function getAll()
+    // Array statis $genres dan fungsi statis all() SUDAH DIHAPUS.
+    // Model ini sekarang siap menggunakan Eloquent.
+
+    /**
+     * Mendapatkan buku-buku yang dimiliki oleh genre ini.
+     */
+    public function books()
     {
-        return [
-            ['id' => 1, 'name' => 'Fiksi Ilmiah'],
-            ['id' => 2, 'name' => 'Fantasi'],
-            ['id' => 3, 'name' => 'Misteri'],
-            ['id' => 4, 'name' => 'Horor'],
-            ['id' => 5, 'name' => 'Roman'],
-        ];
+        return $this->hasMany(Book::class);
     }
 }
+
