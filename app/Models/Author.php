@@ -9,15 +9,15 @@ class Author extends Model
 {
     use HasFactory;
 
-    // Fungsi untuk mengambil semua data author (sebagai array)
-    public static function getAll()
-    {
-        return [
-            ['id' => 1, 'name' => 'J.K. Rowling'],
-            ['id' => 2, 'name' => 'Tere Liye'],
-            ['id' => 3, 'name' => 'Andrea Hirata'],
-            ['id' => 4, 'name' => 'Pramoedya Ananta Toer'],
-            ['id' => 5, 'name' => 'Dee Lestari'],
-        ];
-    }
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
+    protected $fillable = [
+        'name',
+        'photo', // <--- Pastikan baris ini ada
+        'bio',   // <--- Pastikan baris ini ada
+    ];
 }
+

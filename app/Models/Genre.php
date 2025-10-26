@@ -9,15 +9,14 @@ class Genre extends Model
 {
     use HasFactory;
 
-    // Fungsi untuk mengambil semua data genre (sebagai array)
-    public static function getAll()
-    {
-        return [
-            ['id' => 1, 'name' => 'Fiksi Ilmiah'],
-            ['id' => 2, 'name' => 'Fantasi'],
-            ['id' => 3, 'name' => 'Misteri'],
-            ['id' => 4, 'name' => 'Horor'],
-            ['id' => 5, 'name' => 'Roman'],
-        ];
-    }
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
+    protected $fillable = [
+        'name',
+        'description', // <-- TAMBAHKAN BARIS INI
+    ];
 }
+
