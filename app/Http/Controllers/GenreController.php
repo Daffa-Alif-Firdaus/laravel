@@ -21,12 +21,12 @@ class GenreController extends Controller
      */
     public function store(Request $request)
     {
-        // --- UBAH BAGIAN INI ---
+        
         $validated = $request->validate([
             'name' => 'required|string|max:255|unique:genres',
-            'description' => 'nullable|string', // <-- TAMBAHKAN ATURAN VALIDASI INI
+            'description' => 'nullable|string', 
         ]);
-        // --- SELESAI ---
+        
 
         $genre = Genre::create($validated);
 
@@ -46,12 +46,12 @@ class GenreController extends Controller
      */
     public function update(Request $request, Genre $genre)
     {
-        // --- UBAH BAGIAN INI ---
+        
         $validated = $request->validate([
             'name' => 'sometimes|required|string|max:255|unique:genres,name,' . $genre->id,
-            'description' => 'nullable|string', // <-- TAMBAHKAN ATURAN VALIDASI INI
+            'description' => 'nullable|string', 
         ]);
-        // --- SELESAI ---
+        
 
         $genre->update($validated);
 

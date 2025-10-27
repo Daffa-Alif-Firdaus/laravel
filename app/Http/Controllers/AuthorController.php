@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Author;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response; // Pastikan ini ada
+use Illuminate\Http\Response; 
 
 class AuthorController extends Controller
 {
@@ -24,8 +24,8 @@ class AuthorController extends Controller
         // Validasi SEMUA data yang mungkin masuk
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'photo' => 'nullable|string|url', // 'nullable' berarti boleh kosong
-            'bio' => 'nullable|string',       // 'nullable' berarti boleh kosong
+            'photo' => 'nullable|string|url', 
+            'bio' => 'nullable|string',       
         ]);
 
         // $validated akan berisi ['name' => ..., 'photo' => ..., 'bio' => ...]
@@ -49,7 +49,7 @@ class AuthorController extends Controller
      */
     public function update(Request $request, Author $author)
     {
-        // 'sometimes' berarti hanya validasi jika ada di request
+        
         $validated = $request->validate([
             'name' => 'sometimes|required|string|max:255',
             'photo' => 'sometimes|nullable|string|url',
