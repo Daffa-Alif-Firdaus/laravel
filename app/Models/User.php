@@ -5,11 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Laravel\Sanctum\HasApiTokens; // <-- DARI LANGKAH 1 RENCANA
+use Laravel\Sanctum\HasApiTokens; // <-- Sudah ada
+use Illuminate\Database\Eloquent\Relations\HasMany; // <-- TAMBAHAN BARU
 
 class User extends Authenticatable
 {
-    // <-- DARI LANGKAH 1 RENCANA
     use HasApiTokens, HasFactory, Notifiable;
 
     /**
@@ -21,7 +21,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'role',
+        'role', // <-- Sudah ada
     ];
 
     /**
@@ -46,4 +46,14 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    /**
+     * Relasi BARU: Satu user bisa memiliki banyak transaksi
+     * (Sesuai Rencana Langkah 1.5)
+     */
+    public function transactions(): HasMany
+    {
+        return $this->hasMany(Transaction::class);
+    }
 }
+
